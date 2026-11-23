@@ -1,6 +1,7 @@
 // ✏️ 여기만 고치면 돼요!
 // 링크 있는 것:  {t:"제목", u:"https://..."},
 // 링크 없는 책:  {t:"제목", note:"작가"},
+// 말풍선 메모:   {aside:"문장", u:"링크"},
 // 작은 제목:     {h:"제목"},
 // 장소:          {t:"이름", note:"주소", u:"구글맵 링크"},
 // 밈 사진:       {img:"memes/파일이름.jpg"},   (사진은 memes 폴더에 올리기)
@@ -11,8 +12,9 @@ var links = {
     {t:"the mythology of conscious ai", u:"https://www.noemamag.com/the-mythology-of-conscious-ai/"},
     {t:"drafts — markus kreutzer", u:"https://markuskreutzer.com/drafts.html"},
     {t:"thomas aquinas: the world is divine", u:"https://ralphammer.com/thomas-aquinas-the-world-is-divine/"},
-    {t:"seeing is forgetting the name of the thing one sees", note:"Lawrence Weschler"},
-    {t:"the art of noticing", note:"Rob Walker"},
+    {t:"seeing is forgetting the name of the thing one sees", note:"lawrence weschler"},
+    {t:"the art of noticing", note:"rob walker"},
+    {aside:"my banbannie has her book coming out soon !!", u:"https://www.instagram.com/p/DgEoIPBmPoB/"},
   ],
 
   film: [

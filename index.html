@@ -45,6 +45,19 @@
   nav.hint button:nth-child(2){animation-delay:-2.5s,1.45s}
   nav.hint button:nth-child(3){animation-delay:-3.7s,1.7s}
   @keyframes hop{0%,12%,100%{transform:none}4%{transform:translateY(-9px) scale(1.08)}8%{transform:translateY(0) scale(.97)}}
+  #list li.aside{padding:26px 0 26px;display:flex;justify-content:center}
+  #list li.aside a{position:relative;display:inline-flex;align-items:center;gap:9px;padding:10px 18px;border:none;
+    font:14px/1.4 Georgia,"Times New Roman",serif;color:#3d3850;border-radius:999px;
+    background:linear-gradient(135deg,rgba(255,255,255,.38),rgba(255,255,255,.14));
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 3px 10px rgba(70,60,110,.12);transition:transform .3s ease}
+  #list li.aside a .dot{color:#c99a92;font-size:15px;line-height:1;flex:none;display:inline-block;animation:twinkle 2.4s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.35) rotate(25deg);color:#d9b06f}}
+  #list li.aside a::before,#list li.aside a::after{content:"";position:absolute;border-radius:50%;
+    background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.85) 0 1px,transparent 3px),rgba(255,255,255,.16);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+  #list li.aside a::before{width:10px;height:10px;left:20px;bottom:-14px}
+  #list li.aside a::after{width:6px;height:6px;left:12px;bottom:-23px}
+  #list li.aside a:hover{transform:translateY(-2px)}
   @keyframes in{to{opacity:1;transform:none}}
   @keyframes float{0%,100%{translate:0 0}50%{translate:0 -2px}}
   @media (prefers-reduced-motion:reduce){nav button{animation:none}}
@@ -81,6 +94,7 @@ btns.forEach(function(b){b.addEventListener('click',function(){
     pics=null;
     var li=document.createElement('li');li.style.animationDelay=(n++*60)+'ms';
     if(l.h){li.className='h';li.textContent=l.h;list.appendChild(li);return;}
+    if(l.aside){li.className='aside';li.innerHTML='<a href="'+esc(l.u)+'" target="_blank" rel="noopener"><span class="dot">✦</span>'+esc(l.aside)+'</a>';list.appendChild(li);return;}
     var sub=l.note!=null?l.note:l.u.replace(/^https?:\/\/(www\.)?/,'');
     var inner='<span class="t">'+esc(l.t)+'</span>'+(sub?'<span class="u">'+esc(sub)+'</span>':'');
     li.innerHTML=l.u?'<a href="'+esc(l.u)+'" target="_blank" rel="noopener">'+inner+'</a>':'<a class="plain">'+inner+'</a>';
