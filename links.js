@@ -1,11 +1,3 @@
-// ✏️ 여기만 고치면 돼요!
-// 링크 있는 것:  {t:"제목", u:"https://..."},
-// 링크 없는 책:  {t:"제목", note:"작가"},
-// 말풍선 메모:   {aside:"문장", u:"링크"},
-// 작은 제목:     {h:"제목"},
-// 장소:          {t:"이름", note:"주소", u:"구글맵 링크"},
-// 밈 사진:       {img:"memes/파일이름.jpg"},   (사진은 memes 폴더에 올리기)
-
 var links = {
 
   reading: [
@@ -18,6 +10,7 @@ var links = {
   ],
 
   film: [
+    {t:"are.na", u:"https://www.are.na/aileen-yujeong-min"},
     {t:"letterboxd", u:"https://boxd.it/7z8gv"},
     {t:"vsco", u:"https://vsco.co/aiulyjeoin"},
   ],
