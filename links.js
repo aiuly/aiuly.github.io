@@ -10,7 +10,7 @@ var links = {
   ],
 
   film: [
-    {t:"are.na", u:"https://www.are.na/aileen-yujeong-min"},
+    {t:"are.na", u:"https://www.are.na/leen-min"},
     {t:"letterboxd", u:"https://boxd.it/7z8gv"},
     {t:"vsco", u:"https://vsco.co/aiulyjeoin"},
   ],
