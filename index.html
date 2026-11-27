@@ -73,7 +73,7 @@
   </nav>
   <ul id="list"></ul>
 </main>
-<script src="links.js"></script>
+<script>document.write('<script src="links.js?v='+Date.now()+'"><\/script>')</script>
 <script>
 var list=document.getElementById('list'),btns=document.querySelectorAll('nav button');
 function esc(x){return x.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
