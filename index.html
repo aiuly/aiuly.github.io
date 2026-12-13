@@ -27,7 +27,10 @@
   nav button:hover:not(.on){transform:translateY(-4px)}
   nav button.on{transform:translateY(-6px) scale(1.15);animation-play-state:paused}
 
-  .bwrap{position:relative;width:102px;height:86px;margin:80px auto 0}
+  .bwrap{position:relative;width:102px;height:86px;margin:80px auto 0;transition:margin-top .5s ease}
+  .bwrap.tucked{margin-top:0}
+  #special span{transition:opacity .4s ease,scale .45s ease,translate .45s ease}
+  .bwrap.tucked #special span{opacity:0;scale:.2;translate:0 60px}
   .bwrap .b{position:absolute;z-index:3;left:0;right:0;bottom:0;text-align:center;font-size:68px;line-height:1;user-select:none;pointer-events:none}
   #special{position:absolute;inset:0}
   #special span{position:absolute;z-index:4;width:62px;height:62px;padding:0;border:none;border-radius:50%;pointer-events:none;
@@ -93,10 +96,12 @@
 var list=document.getElementById('list'),btns=document.querySelectorAll('nav button');
 function esc(x){return x.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 btns.forEach(function(b){b.addEventListener('click',function(){
+  var bw=document.querySelector('.bwrap');
   document.querySelector('nav').classList.remove('hint');
   var open=b.classList.contains('on');
   btns.forEach(function(x){x.classList.remove('on')});
   list.innerHTML='';
+  if(bw)bw.classList.toggle('tucked',!open);
   if(open)return;
   b.classList.add('on');
   var pics=null,n=0;
