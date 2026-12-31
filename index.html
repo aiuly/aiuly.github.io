@@ -34,27 +34,29 @@
   #list{list-style:none;margin:0;padding:0 2px;flex:0 1 auto;min-height:0;overflow-y:auto;width:min(360px,72vw);text-align:left;pointer-events:auto;scrollbar-width:none}
   #list::-webkit-scrollbar{display:none}
   #list.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 34px),transparent);mask-image:linear-gradient(#000 calc(100% - 34px),transparent)}
+  #list.reading a{font-size:13.5px;padding:10px 2px}
+  #list.reading .u{font-size:10px}
   #list li{opacity:0;transform:translateY(4px);animation:in .35s ease forwards}
-  #list a{display:block;padding:12px 2px;border-bottom:1px solid var(--rule,rgba(40,36,36,.14));color:var(--ink,#2f2b2b);text-decoration:none;font:15px/1.4 Georgia,"Times New Roman",serif}
+  #list a{display:block;padding:11px 2px;border-bottom:1px solid var(--rule,rgba(40,36,36,.14));color:var(--ink,#2f2b2b);text-decoration:none;font:14px/1.4 Georgia,"Times New Roman",serif}
   #list a:hover .t{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-  #list .u{display:block;font:11px/1.4 ui-monospace,Menlo,monospace;color:var(--ink2,#5a5554);margin-top:2px}
+  #list .u{display:block;font:10.5px/1.4 ui-monospace,Menlo,monospace;color:var(--ink2,#5a5554);margin-top:2px}
   #list a.plain{cursor:default}
-  #list li.h{font:15px/1.4 Georgia,serif;color:var(--ink2,#4a4545);padding:14px 2px 0}
+  #list li.h{font:14px/1.4 Georgia,serif;color:var(--ink2,#4a4545);padding:14px 2px 0}
   #list li.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:8px}
   #list li.pics img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;box-shadow:0 4px 14px rgba(40,36,36,.18)}
   #aside{flex:none;padding:18px 0 0;pointer-events:auto}
   #aside:empty{display:none}
-  #aside a{color:#2f2b2b;text-decoration:none;font:14px/1.4 Georgia,"Times New Roman",serif;display:inline-flex;align-items:center;gap:9px;padding:10px 18px;border-radius:999px;background:rgba(255,253,250,.55);box-shadow:inset 0 0 0 1px rgba(111,100,97,.22),0 4px 12px -6px rgba(60,52,50,.25)}
+  #aside a{color:#2f2b2b;text-decoration:none;font:13px/1.4 Georgia,"Times New Roman",serif;display:inline-flex;align-items:center;gap:9px;padding:10px 18px;border-radius:999px;background:rgba(255,253,250,.55);box-shadow:inset 0 0 0 1px rgba(111,100,97,.22),0 4px 12px -6px rgba(60,52,50,.25)}
   #aside .dot{color:#b4655a}
   @keyframes in{to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){.mv{transition:none!important}}
 </style></head><body>
 <section class="scene hint" id="wrap">
-  <svg id="scene" viewBox="0 0 3600 1800" preserveAspectRatio="xMidYMax slice" aria-label="flowers in a vase">
+  <svg id="scene" viewBox="0 -95 3600 1895" preserveAspectRatio="xMidYMax slice" aria-label="flowers in a vase">
     <defs>
       <path id="ap" d="M1498.9 1234.1 A170.5 170.5 0 0 1 1661.1 1124.7"/><path id="aw" d="M1735.4 1295.5 A185.6 185.6 0 0 1 1926.6 1295.5"/><path id="ar" d="M1879.6 1199.4 C1880.4 1198.2 1882.6 1194.4 1884.3 1192.0 C1885.9 1189.6 1887.8 1187.3 1889.7 1185.1 C1891.7 1183.0 1893.8 1180.9 1896.0 1179.0 C1898.3 1177.0 1900.6 1175.3 1903.1 1173.6 C1905.5 1171.9 1908.1 1170.4 1910.6 1169.0 C1913.1 1167.5 1915.7 1166.1 1918.2 1164.8 C1920.8 1163.5 1923.3 1162.3 1925.8 1161.1 C1928.3 1159.9 1930.7 1158.6 1933.1 1157.4 C1935.5 1156.2 1937.8 1154.9 1940.1 1153.7 C1942.5 1152.5 1944.9 1151.4 1947.3 1150.4 C1949.6 1149.4 1952.0 1148.4 1954.5 1147.5 C1956.9 1146.7 1959.4 1145.9 1961.9 1145.3 C1964.4 1144.7 1966.9 1144.2 1969.5 1143.8 C1972.0 1143.4 1974.5 1143.0 1977.0 1142.8 C1979.5 1142.6 1982.1 1142.4 1984.6 1142.6 C1987.2 1142.7 1989.9 1143.4 1992.4 1143.8 C1994.9 1144.2 1997.4 1144.6 1999.8 1145.0 C2002.3 1145.5 2004.7 1146.0 2007.0 1146.5 C2009.3 1147.0 2011.6 1147.7 2013.9 1148.2 C2016.1 1148.7 2018.3 1149.0 2020.4 1149.3 C2022.6 1149.5 2024.7 1149.5 2026.8 1149.7 C2028.9 1149.9 2031.0 1150.1 2033.1 1150.4 C2035.2 1150.8 2037.2 1151.2 2039.3 1151.7 C2041.3 1152.2 2043.3 1152.6 2045.3 1153.3 C2047.3 1153.9 2049.3 1154.8 2051.2 1155.6 C2053.1 1156.4 2055.0 1157.2 2056.8 1158.1 C2058.7 1159.1 2060.4 1160.3 2062.1 1161.4 C2063.9 1162.5 2065.6 1163.7 2067.2 1164.9 C2068.8 1166.1 2070.4 1167.3 2072.0 1168.6 C2073.5 1169.8 2075.0 1171.1 2076.5 1172.5 C2077.9 1173.8 2079.3 1175.2 2080.7 1176.6 C2082.1 1177.9 2083.4 1179.2 2084.8 1180.5 C2086.1 1181.8 2087.4 1183.1 2088.7 1184.4 C2090.0 1185.8 2091.2 1187.2 2092.4 1188.5 C2093.6 1189.9 2094.8 1191.3 2095.9 1192.6 C2097.1 1194.0 2098.2 1195.3 2099.3 1196.7 C2100.4 1198.1 2101.5 1199.5 2102.5 1201.0 C2103.5 1202.4 2104.5 1203.8 2105.4 1205.3 C2106.3 1206.8 2107.0 1208.5 2107.8 1210.0 C2108.5 1211.6 2109.3 1213.1 2110.0 1214.7 C2110.7 1216.3 2111.3 1217.9 2111.9 1219.4 C2112.5 1221.0 2113.1 1222.6 2113.7 1224.1 C2114.4 1225.7 2115.0 1227.2 2115.7 1228.7 C2116.4 1230.2 2117.2 1231.6 2117.9 1233.1 C2118.6 1234.6 2119.3 1236.1 2119.9 1237.6 C2120.5 1239.2 2121.4 1241.5 2121.7 1242.3"/>
     </defs>
-    <image href="scene.jpg" x="0" y="0" width="3600" height="1900"/>
+    <image href="scene.jpg" x="0" y="0" width="3600" height="1900" transform="scale(1,-1)"/><image href="scene.jpg" x="0" y="0" width="3600" height="1900"/>
     <g class="fl" data-k="reading" role="button" tabindex="0" aria-label="reading">
       <g class="mv" style="--ox:1688px;--oy:1324px">
         <image class="flimg" href="fl_pink.png" x="1504" y="1135" width="247" height="227"/>
@@ -95,7 +97,7 @@ function open(f){
   list.innerHTML='';document.getElementById('aside').innerHTML='';
   wrap.classList.toggle('open',!was);toggleSky(was);
   if(was)return;
-  f.classList.add('on');ftop();list.scrollTop=0;
+  f.classList.add('on');ftop();list.scrollTop=0;list.className=f.dataset.k;
   var pics=null,n=0;
   (links[f.dataset.k]||[]).forEach(function(l){
     if(l.img){if(!pics){pics=document.createElement('li');pics.className='pics';pics.style.animationDelay=(n++*60)+'ms';list.appendChild(pics);}pics.insertAdjacentHTML('beforeend','<img src="'+esc(l.img)+'" alt="">');return;}
@@ -182,7 +184,7 @@ function sky(){state();
 function loop(){if(!bigOn)return;var r=cb.getBoundingClientRect(),dp=Math.min(2,window.devicePixelRatio||1),W=Math.round(r.width*dp),H=Math.round(r.height*dp);
   if(cb.width!==W){cb.width=W;cb.height=H}paint(cbx,W,H,performance.now(),true);paint(cf,80,80,performance.now(),false);requestAnimationFrame(loop)}
 function placeSky(){var st=document.getElementById('stage').getBoundingClientRect(),sc=wrap.getBoundingClientRect(),vw=sc.width,
-    size=Math.round(Math.min(330,vw*.84,st.height*.94)),bx=(vw-size)/2,by=st.top-sc.top+(st.height-size)/2,
+    size=Math.round(Math.min(312,vw*.8,st.height*.9)),bx=(vw-size)/2,by=st.top-sc.top+(st.height-size)/2,
     f=document.querySelector('#clk .face').getBoundingClientRect(),cx=f.left-sc.left+f.width/2,cy=f.top-sc.top+f.height/2,R=document.documentElement.style;
   R.setProperty('--bs',size+'px');R.setProperty('--bx',bx+'px');R.setProperty('--by',by+'px');R.setProperty('--dx',(cx-bx-size/2)+'px');R.setProperty('--dy',(cy-by-size/2)+'px')}
 function toggleSky(on){if(on)placeSky();var was=bigOn;bigOn=on;if(on&&!was)requestAnimationFrame(loop);wrap.classList.toggle('skyopen',on)}
