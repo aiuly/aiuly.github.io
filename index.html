@@ -21,12 +21,12 @@
   .open .fl:not(.on) .lbl{opacity:0!important}
 
   #stage{position:absolute;left:0;right:0;top:max(8vh,52px);height:calc(var(--ftop,55vh) - max(8vh,52px) - 40px);container-type:size;pointer-events:none;z-index:2}
-  #clk{position:absolute;top:max(3vh,18px);right:max(5vw,18px);display:flex;align-items:center;gap:10px;z-index:6;cursor:pointer;-webkit-tap-highlight-color:transparent;font:300 12px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.6px;font-variant-numeric:tabular-nums;color:#6f6461}
+  #clk{display:none!important;position:absolute;top:max(3vh,18px);right:max(5vw,18px);display:flex;align-items:center;gap:10px;z-index:6;cursor:pointer;-webkit-tap-highlight-color:transparent;font:300 12px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.6px;font-variant-numeric:tabular-nums;color:#6f6461}
   #clk .face{position:relative;width:40px;height:40px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 .6px rgba(111,100,97,.35),0 2px 6px -2px rgba(60,52,50,.25)}
   #clk canvas,#clk svg{position:absolute;inset:0;width:100%;height:100%;display:block}
   #big{position:absolute;left:var(--bx,20px);top:var(--by,80px);width:var(--bs,300px);height:var(--bs,300px);border-radius:50%;overflow:hidden;z-index:5;
-    transform-origin:50% 50%;transform:translate(var(--dx,0px),var(--dy,0px)) scale(.12);opacity:0;pointer-events:none;
-    transition:transform .8s cubic-bezier(.2,.75,.2,1),opacity .45s ease;box-shadow:0 18px 40px -18px rgba(60,52,50,.45)}
+    transform-origin:50% 50%;transform:scale(.9);opacity:0;pointer-events:none;
+    transition:transform .7s cubic-bezier(.2,.75,.2,1),opacity .5s ease;box-shadow:0 18px 40px -18px rgba(60,52,50,.45)}
   #big canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
   #big .cap{position:absolute;left:0;right:0;top:13%;text-align:center;font:300 12px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:1.5px;color:var(--cap,#4a4342);opacity:.85}
   .skyopen #big{transform:none;opacity:1;pointer-events:auto}
@@ -85,7 +85,7 @@
 <script>document.write('<script src="links.js?v='+Date.now()+'"><\/script>')</script>
 <script>
 function ftop(){var t=1e9;document.querySelectorAll('.flimg').forEach(function(i){t=Math.min(t,i.getBoundingClientRect().top)});document.documentElement.style.setProperty('--ftop',t+'px')}
-window.addEventListener('resize',function(){ftop();if(typeof placeSky==='function')placeSky()});window.addEventListener('load',ftop);
+window.addEventListener('resize',function(){ftop();if(typeof placeSky==='function')placeSky()});window.addEventListener('load',function(){ftop();placeSky()});
 var list=document.getElementById('list'),wrap=document.getElementById('wrap'),fls=document.querySelectorAll('.fl');
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function open(f){
@@ -93,7 +93,7 @@ function open(f){
   wrap.classList.remove('hint');
   fls.forEach(function(x){x.classList.remove('on')});
   list.innerHTML='';document.getElementById('aside').innerHTML='';
-  wrap.classList.toggle('open',!was);
+  wrap.classList.toggle('open',!was);toggleSky(was);
   if(was)return;
   f.classList.add('on');ftop();list.scrollTop=0;
   var pics=null,n=0;
@@ -185,12 +185,8 @@ function placeSky(){var st=document.getElementById('stage').getBoundingClientRec
     size=Math.round(Math.min(330,vw*.84,st.height*.94)),bx=(vw-size)/2,by=st.top-sc.top+(st.height-size)/2,
     f=document.querySelector('#clk .face').getBoundingClientRect(),cx=f.left-sc.left+f.width/2,cy=f.top-sc.top+f.height/2,R=document.documentElement.style;
   R.setProperty('--bs',size+'px');R.setProperty('--bx',bx+'px');R.setProperty('--by',by+'px');R.setProperty('--dx',(cx-bx-size/2)+'px');R.setProperty('--dy',(cy-by-size/2)+'px')}
-function toggleSky(on){if(on){placeSky();var cur=document.querySelector('.fl.on');if(cur)open(cur)}bigOn=on;wrap.classList.toggle('skyopen',on);if(on)requestAnimationFrame(loop)}
-document.getElementById('clk').addEventListener('click',function(e){e.stopPropagation();toggleSky(!bigOn)});
-document.getElementById('big').addEventListener('click',function(e){e.stopPropagation();toggleSky(false)});
-document.addEventListener('click',function(){if(bigOn)toggleSky(false)});
-sky();setInterval(sky,20000);
-(function(){var SHOW=2200,CYCLE=7600;function flash(){wrap.classList.remove('blink');setTimeout(function(){wrap.classList.add('blink')},SHOW)}flash();setInterval(flash,CYCLE)})();
+function toggleSky(on){if(on)placeSky();var was=bigOn;bigOn=on;if(on&&!was)requestAnimationFrame(loop);wrap.classList.toggle('skyopen',on)}
+sky();setInterval(sky,20000);ftop();toggleSky(true);
 ftop();
 fls.forEach(function(f){f.addEventListener('click',function(){open(f)});f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(f)}})});
 </script>
